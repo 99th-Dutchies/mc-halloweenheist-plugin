@@ -57,14 +57,15 @@ Once you have your server properly installed, download the latest version of the
   Whether enderchests are allowed. If `false`, placed enderchests will be converted to regular chests.
 - `season`  
   *Default `1`*  
-  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`5`.  
+  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`6`.  
   -- `1` Medal of Valor: hidden in a random chest.  
   -- `2` Captain Holt's watch: held by "Captain Holt" somewhere in the world.  
   -- `3` The Crown: starts in "The Briefcase"; teams.  
   -- `4` The Plaque: starts in the "Caboodle"; teams.  
-  -- `5` The Cummerbund: starts in the "Bullpen Ceiling" chest; free for all (use `teams.enabled: false`).
+  -- `5` The Cummerbund: starts in the "Bullpen Ceiling" chest; free for all (use `teams.enabled: false`).  
+  -- `6` Scully's medical bracelet: worn by "Scully", who doesn't move (put him in the supply closet with `startLocation`); kill him to get it. Teams of 2. Played on May 5th: set `gameStart`/`gameEnd` and `realTimeCycle.sunrise`/`sunset` accordingly.
 - `startLocation`  
-  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5) or the entity holding it spawns (season 2). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
+  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5) or the entity holding it spawns (seasons 2, 6). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
   -- `enabled`  
   *Default `false`*  
   Whether the first spawn uses the location below.  
