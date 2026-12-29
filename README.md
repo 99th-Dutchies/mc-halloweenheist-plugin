@@ -57,13 +57,14 @@ Once you have your server properly installed, download the latest version of the
   Whether enderchests are allowed. If `false`, placed enderchests will be converted to regular chests.
 - `season`  
   *Default `1`*  
-  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`4`.  
+  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`5`.  
   -- `1` Medal of Valor: hidden in a random chest.  
   -- `2` Captain Holt's watch: held by "Captain Holt" somewhere in the world.  
   -- `3` The Crown: starts in "The Briefcase"; teams.  
-  -- `4` The Plaque: starts in the "Caboodle"; teams.
+  -- `4` The Plaque: starts in the "Caboodle"; teams.  
+  -- `5` The Cummerbund: starts in the "Bullpen Ceiling" chest; free for all (use `teams.enabled: false`).
 - `startLocation`  
-  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4) or the entity holding it spawns (season 2). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
+  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5) or the entity holding it spawns (season 2). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
   -- `enabled`  
   *Default `false`*  
   Whether the first spawn uses the location below.  

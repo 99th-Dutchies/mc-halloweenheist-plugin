@@ -106,6 +106,9 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
             case 4:
                 this.season = new Season4(this);
                 break;
+            case 5:
+                this.season = new Season5(this);
+                break;
         }
     }
 
