@@ -210,6 +210,8 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
     }
 
     private void startTimedTasks() {
+        this.season.start();
+
         Bukkit.getScheduler().runTaskTimer(this, () -> scoreboardManager.getPlayerScoreboards().values().forEach(PlayerScoreboard::update), 0L, 1L); // Very fast, every tick.
 
         Bukkit.getScheduler().runTaskTimer(this, () -> {

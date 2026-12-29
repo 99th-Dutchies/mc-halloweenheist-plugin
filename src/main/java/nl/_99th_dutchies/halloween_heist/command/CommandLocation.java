@@ -22,6 +22,10 @@ public class CommandLocation extends ACommand {
         }
 
         Player p = (Player) sender;
+        if (this.plugin.season.handleLocationCommand(p)) {
+            return true;
+        }
+
         int cooldown = this.cooldownToUsage(p);
 
         if (cooldown > 0) {

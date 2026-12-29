@@ -42,6 +42,20 @@ public abstract class ASeason {
         return lastHolder;
     }
 
+    /** Called once when the plugin's timed tasks start; a season can schedule its own tasks here. */
+    public void start() {
+    }
+
+    /** Lets a season handle /location itself; return true to skip the normal approximate location. */
+    public boolean handleLocationCommand(Player player) {
+        return false;
+    }
+
+    /** Winner announcement text for one winner or a team (plural). */
+    protected String formatWinnerText(String names, boolean plural) {
+        return plural ? names + " are amazing players / geniuses." : names + " is an amazing player / genius.";
+    }
+
     /** Title shown to everyone when the winner is announced. */
     protected String getWinnerTitle() {
         return MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD);
@@ -70,14 +84,14 @@ public abstract class ASeason {
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.sendTitle(
                         this.getWinnerTitle(),
-                        MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName),
+                        MessageFormat.format("{0}{1}{2}", ChatColor.BLUE, ChatColor.BOLD, this.formatWinnerText(winnerName, false)),
                         10,
                         100,
                         20);
             }
 
             Bukkit.broadcastMessage(MessageFormat.format("{0}{1}ATTENTION, EVERYONE!", ChatColor.BLUE, ChatColor.BOLD));
-            Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName));
+            Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2}", ChatColor.BLUE, ChatColor.BOLD, this.formatWinnerText(winnerName, false)));
         }
     }
 
@@ -105,14 +119,14 @@ public abstract class ASeason {
         for(Player p : this.plugin.getServer().getOnlinePlayers()) {
             p.sendTitle(
                     this.getWinnerTitle(),
-                    MessageFormat.format("{0}{1}{2} are amazing players / geniuses.", ChatColor.BLUE, ChatColor.BOLD, winners.toString()),
+                    MessageFormat.format("{0}{1}{2}", ChatColor.BLUE, ChatColor.BOLD, this.formatWinnerText(winners.toString(), true)),
                     10,
                     100,
                     20);
         }
 
         Bukkit.broadcastMessage(MessageFormat.format("{0}{1}ATTENTION, EVERYONE!", ChatColor.BLUE, ChatColor.BOLD));
-        Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} are amazing players / geniuses.", ChatColor.BLUE, ChatColor.BOLD, winners.toString()));
+        Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2}", ChatColor.BLUE, ChatColor.BOLD, this.formatWinnerText(winners.toString(), true)));
     }
 
     /** Creates the Heist Object item: tagged as Heist Object and named. */
