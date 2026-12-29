@@ -205,13 +205,12 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onPlayerChat(AsyncPlayerChatEvent event) {
-        if(event.getMessage().startsWith("!")) {
-            event.setCancelled(true);
-
+        if(this.config.getBoolean("teams.enabled") && event.getMessage().startsWith("!")) {
             Team team = this.teamManager.getTeamForPlayer(event.getPlayer());
             if (team == null) {
                 return;
             }
+            event.setCancelled(true);
             String message = ChatColor.GOLD + "[TEAM] " + ChatColor.RESET + event.getPlayer().getDisplayName() + ": " + event.getMessage().substring(1);
             for (Player player : team.getPlayers()) {
                 player.sendMessage(message);
