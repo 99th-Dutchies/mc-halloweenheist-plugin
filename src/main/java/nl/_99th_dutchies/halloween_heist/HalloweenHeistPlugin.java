@@ -13,6 +13,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -150,7 +151,22 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
                 inv = ((BlockInventoryHolder) this.heistObjectLocation.location.getBlock().getState()).getInventory();
                 break;
             case STORAGE_ENTITY:
-                inv = ((InventoryHolder) this.heistObjectLocation.storingEntity).getInventory();
+                Entity storingEntity = this.heistObjectLocation.storingEntity != null
+                        ? Bukkit.getEntity(this.heistObjectLocation.storingEntity.getUniqueId())
+                        : null;
+                if (storingEntity instanceof LivingEntity) {
+                    // Entities like Season 2's Holt carry the Heist Object in their hand, not their inventory
+                    EntityEquipment equipment = ((LivingEntity) storingEntity).getEquipment();
+                    if (equipment != null && this.season.isHeistObject(equipment.getItemInMainHand())) {
+                        equipment.setItemInMainHand(null);
+                    }
+                    if (equipment != null && this.season.isHeistObject(equipment.getItemInOffHand())) {
+                        equipment.setItemInOffHand(null);
+                    }
+                }
+                if (storingEntity instanceof InventoryHolder) {
+                    inv = ((InventoryHolder) storingEntity).getInventory();
+                }
                 break;
             case PLAYER:
                 Player p = this.heistObjectLocation.getLastPlayer();
