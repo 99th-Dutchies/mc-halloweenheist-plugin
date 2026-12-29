@@ -32,7 +32,7 @@ public abstract class ASeason {
 
     public abstract void spawnHeistObject(boolean isRespawn);
 
-    public void sendWinnerMessage(Player winner) {
+    public void sendWinnerMessage(OfflinePlayer winner) {
         if(winner == null) {
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.sendTitle(
@@ -45,17 +45,19 @@ public abstract class ASeason {
 
             Bukkit.broadcastMessage(MessageFormat.format("{0}So, since nobody properly obtained the " + this.getHeistObjectName() + "{0}, no one really won the heist this year.", ChatColor.BLUE));
         } else {
+            Player onlineWinner = winner.getPlayer();
+            String winnerName = onlineWinner != null ? onlineWinner.getDisplayName() : winner.getName();
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.sendTitle(
                         MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD),
-                        MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winner.getDisplayName()),
+                        MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName),
                         10,
                         100,
                         20);
             }
 
             Bukkit.broadcastMessage(MessageFormat.format("{0}{1}ATTENTION, EVERYONE!", ChatColor.BLUE, ChatColor.BOLD));
-            Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winner.getDisplayName()));
+            Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName));
         }
     }
 

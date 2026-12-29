@@ -82,7 +82,7 @@ public class Season3 extends ASeason {
     }
 
     @Override
-    public void sendWinnerMessage(Player winner) {
+    public void sendWinnerMessage(OfflinePlayer winner) {
         if(winner == null) {
             super.sendWinnerMessage(null);
             return;

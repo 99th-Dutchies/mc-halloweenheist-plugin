@@ -4,6 +4,7 @@ import nl._99th_dutchies.halloween_heist.HalloweenHeistPlugin;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.BlockInventoryHolder;
@@ -16,7 +17,7 @@ public class HeistObjectLocation {
     private final HalloweenHeistPlugin plugin;
     public HeistObjectContainer container;
     public Location location;
-    public Player lastPlayer = null;
+    private UUID lastPlayerId = null;
     public Entity storingEntity = null;
 
     public HeistObjectLocation(HalloweenHeistPlugin plugin) {
@@ -45,9 +46,9 @@ public class HeistObjectLocation {
 
         String lp = this.plugin.heistState.getString("heistObject.lastPlayer");
         if(StringUtils.isEmpty(lp)) {
-            this.lastPlayer = null;
+            this.lastPlayerId = null;
         } else {
-            this.lastPlayer = Bukkit.getPlayer(UUID.fromString(lp));
+            this.lastPlayerId = UUID.fromString(lp);
         }
 
         String se = this.plugin.heistState.getString("heistObject.storingEntity");
@@ -58,8 +59,18 @@ public class HeistObjectLocation {
         }
     }
 
+    /** The last player who picked up the Heist Object, if online. */
+    public Player getLastPlayer() {
+        return this.lastPlayerId != null ? Bukkit.getPlayer(this.lastPlayerId) : null;
+    }
+
+    /** The last player who picked up the Heist Object, online or not. */
+    public OfflinePlayer getLastPlayerOffline() {
+        return this.lastPlayerId != null ? Bukkit.getOfflinePlayer(this.lastPlayerId) : null;
+    }
+
     public void resetPlayer() {
-        this.lastPlayer = null;
+        this.lastPlayerId = null;
 
         this.plugin.heistState.set("heistObject.lastPlayer", null);
     }
@@ -75,13 +86,13 @@ public class HeistObjectLocation {
     }
 
     public void updatePlayer(Location l, Player p) {
-        if(this.lastPlayer == null || !this.lastPlayer.getUniqueId().equals(p.getUniqueId())) {
+        if(!p.getUniqueId().equals(this.lastPlayerId)) {
             p.playSound(p.getLocation(), "heist.halloween_muhahahah", 1, 1);
         }
 
         this.container = HeistObjectContainer.PLAYER;
         this.location = l;
-        this.lastPlayer = p;
+        this.lastPlayerId = p.getUniqueId();
         this.storingEntity = null;
 
         this.plugin.heistState.set("heistObject.container", HeistObjectContainer.PLAYER.name());
@@ -121,7 +132,7 @@ public class HeistObjectLocation {
     public Location getLocation() {
         switch (this.container) {
             case PLAYER:
-                Player player = this.lastPlayer != null ? Bukkit.getPlayer(this.lastPlayer.getUniqueId()) : null;
+                Player player = this.getLastPlayer();
                 return player != null ? player.getLocation() : this.location;
             case STORAGE_BLOCK:
             case DROPPED:

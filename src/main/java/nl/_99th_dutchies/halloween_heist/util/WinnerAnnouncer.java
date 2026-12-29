@@ -1,7 +1,10 @@
 package nl._99th_dutchies.halloween_heist.util;
 
 import nl._99th_dutchies.halloween_heist.HalloweenHeistPlugin;
+import nl._99th_dutchies.halloween_heist.team.Team;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.time.LocalDateTime;
@@ -21,11 +24,14 @@ public class WinnerAnnouncer implements Runnable {
         boolean forceEnd = this.plugin.heistState.getBoolean("forceEnd", true);
 
         if(!this.plugin.heistState.getBoolean("announced", false) && ((time.isEqual(end) || time.isAfter(end)) || forceEnd)) {
-            if (!forceEnd) {
-                this.plugin.season.sendWinnerMessage(this.plugin.heistObjectLocation.lastPlayer);
-            } else {
-                this.plugin.season.sendWinnerMessage(this.plugin.teamManager.getLastTeam().getPlayers().get(0));
+            OfflinePlayer winner = this.plugin.heistObjectLocation.getLastPlayerOffline();
+            if (forceEnd) {
+                Team lastTeam = this.plugin.teamManager.getLastTeam();
+                winner = lastTeam != null && lastTeam.size() > 0
+                        ? Bukkit.getOfflinePlayer(lastTeam.getMemberIds().get(0))
+                        : null;
             }
+            this.plugin.season.sendWinnerMessage(winner);
 
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.playSound(p.getLocation(), "heist.heists_are_dumb", 1, 1);

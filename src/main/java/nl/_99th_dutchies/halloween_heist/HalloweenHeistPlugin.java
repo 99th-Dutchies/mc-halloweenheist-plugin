@@ -147,7 +147,10 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
                 inv = ((InventoryHolder) this.heistObjectLocation.storingEntity).getInventory();
                 break;
             case PLAYER:
-                Player p = this.heistObjectLocation.lastPlayer;
+                Player p = this.heistObjectLocation.getLastPlayer();
+                if (p == null) {
+                    return; // Holder is offline; their quit already dropped the object
+                }
                 PlayerInventory pi = p.getInventory();
                 if (this.season.isHeistObject(pi.getItemInMainHand())) {
                     pi.setItemInMainHand(null);
