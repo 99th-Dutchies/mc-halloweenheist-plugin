@@ -57,7 +57,11 @@ Once you have your server properly installed, download the latest version of the
   Whether enderchests are allowed. If `false`, placed enderchests will be converted to regular chests.
 - `season`  
   *Default `1`*  
-  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently, supported: `1`.
+  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`4`.  
+  -- `1` Medal of Valor: hidden in a random chest.  
+  -- `2` Captain Holt's watch: held by "Captain Holt" somewhere in the world.  
+  -- `3` The Crown: starts in "The Briefcase"; teams.  
+  -- `4` The Plaque: starts in the "Caboodle"; teams.
 - `kit`  
   The `/kit` command gives a basis kit to start with. Can be used once every player's lifetime, with a configurable cooldown.  
   -- `enabled`  
