@@ -67,7 +67,13 @@ public abstract class ASeason {
 
     protected Location generateLocation(boolean allowUnderground, boolean allowInWater) {
         int itemOffset = this.plugin.config.getInt("itemOffset");
-        int worldDimensions = this.plugin.config.getBoolean("worldBorder.shrinking") ? 200 : this.plugin.config.getInt("worldDimensions");
+        int worldDimensions = this.plugin.config.getInt("worldDimensions");
+        // Stay inside the (possibly shrunken) world border, with a small margin
+        int borderHalf = this.plugin.heistState.getInt("worldBorder.size") / 2 - 5;
+        if (borderHalf > 0) {
+            worldDimensions = Math.min(worldDimensions, borderHalf);
+        }
+        worldDimensions = Math.max(worldDimensions, itemOffset + 1);
 
         World world = this.plugin.mainWorld;
         int dropX;
@@ -82,7 +88,7 @@ public abstract class ASeason {
             dropZ = (rand.nextInt(worldDimensions - itemOffset) + itemOffset) * (rand.nextBoolean() ? 1 : -1);
 
             dropY = world.getHighestBlockYAt(dropX, dropZ);
-            if (allowUnderground) {
+            if (allowUnderground && dropY > 5) {
                 dropY = rand.nextInt(dropY - 4) + 5;
             } else {
                 dropY += 1; // To prevent spawning in top layer
