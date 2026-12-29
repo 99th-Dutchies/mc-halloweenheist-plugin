@@ -11,8 +11,16 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+
+import java.util.EnumSet;
 
 public class HeistObjectSavingListener implements Listener {
     private final HalloweenHeistPlugin plugin;
@@ -85,6 +93,60 @@ public class HeistObjectSavingListener implements Listener {
             event.setCancelled(true);
             System.out.println("Prevented PlayerItemDamage to HeistObject by " + event.getPlayer().getDisplayName());
         }
+    }
+
+    // Inventories that only store items; protected items may not go anywhere else (crafting, furnaces, anvils, ...)
+    private static final EnumSet<InventoryType> STORAGE_INVENTORIES = EnumSet.of(
+            InventoryType.CHEST, InventoryType.BARREL, InventoryType.SHULKER_BOX, InventoryType.ENDER_CHEST,
+            InventoryType.HOPPER, InventoryType.DISPENSER, InventoryType.DROPPER,
+            InventoryType.PLAYER, InventoryType.CREATIVE);
+
+    @EventHandler
+    public void onInventoryClick(InventoryClickEvent event) {
+        Inventory top = event.getView().getTopInventory();
+        if (STORAGE_INVENTORIES.contains(top.getType())) {
+            return;
+        }
+
+        boolean clickedTop = top.equals(event.getClickedInventory());
+        ItemStack hotbarItem = event.getClick() == ClickType.NUMBER_KEY
+                ? event.getWhoClicked().getInventory().getItem(event.getHotbarButton())
+                : null;
+
+        boolean intoTop = (clickedTop && this.isProtected(event.getCursor()))
+                || (clickedTop && this.isProtected(hotbarItem))
+                || (clickedTop && event.getClick() == ClickType.SWAP_OFFHAND && this.isProtected(event.getWhoClicked().getInventory().getItemInOffHand()))
+                // Shift-click from the player inventory; in the player's own inventory view (2x2 crafting) it only moves within the inventory
+                || (!clickedTop && event.isShiftClick() && top.getType() != InventoryType.CRAFTING && this.isProtected(event.getCurrentItem()));
+
+        if (intoTop) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        Inventory top = event.getView().getTopInventory();
+        if (STORAGE_INVENTORIES.contains(top.getType()) || !this.isProtected(event.getOldCursor())) {
+            return;
+        }
+        for (int rawSlot : event.getRawSlots()) {
+            if (rawSlot < top.getSize()) {
+                event.setCancelled(true);
+                return;
+            }
+        }
+    }
+
+    @EventHandler
+    public void onInventoryMoveItem(InventoryMoveItemEvent event) {
+        if (!STORAGE_INVENTORIES.contains(event.getDestination().getType()) && this.isProtected(event.getItem())) {
+            event.setCancelled(true);
+        }
+    }
+
+    private boolean isProtected(ItemStack itemStack) {
+        return itemStack != null && this.plugin.season.isProtectedItem(itemStack);
     }
 
     private void doDropHeistObject(Player p) {
