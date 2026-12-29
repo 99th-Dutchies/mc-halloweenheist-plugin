@@ -24,7 +24,7 @@ public class WinnerAnnouncer implements Runnable {
         boolean forceEnd = this.plugin.heistState.getBoolean("forceEnd", true);
 
         if(!this.plugin.heistState.getBoolean("announced", false) && ((time.isEqual(end) || time.isAfter(end)) || forceEnd)) {
-            OfflinePlayer winner = this.plugin.heistObjectLocation.getLastPlayerOffline();
+            OfflinePlayer winner = this.plugin.season.determineWinner(this.plugin.heistObjectLocation.getLastPlayerOffline());
             if (forceEnd) {
                 Team lastTeam = this.plugin.teamManager.getLastTeam();
                 winner = lastTeam != null && lastTeam.size() > 0

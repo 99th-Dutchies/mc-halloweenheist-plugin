@@ -37,6 +37,11 @@ public abstract class ASeason {
 
     public abstract void spawnHeistObject(boolean isRespawn);
 
+    /** Decides the winner at the end of the game from the last holder of the Heist Object; null means no winner. */
+    public OfflinePlayer determineWinner(OfflinePlayer lastHolder) {
+        return lastHolder;
+    }
+
     /** Title shown to everyone when the winner is announced. */
     protected String getWinnerTitle() {
         return MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD);
