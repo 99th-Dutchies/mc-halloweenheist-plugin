@@ -57,16 +57,17 @@ Once you have your server properly installed, download the latest version of the
   Whether enderchests are allowed. If `false`, placed enderchests will be converted to regular chests.
 - `season`  
   *Default `1`*  
-  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`7`.  
+  Which Brooklyn Nine-Nine season's Halloween Heist you will be playing. Currently supported: `1`–`8`.  
   -- `1` Medal of Valor: hidden in a random chest.  
   -- `2` Captain Holt's watch: held by "Captain Holt" somewhere in the world.  
   -- `3` The Crown: starts in "The Briefcase"; teams.  
   -- `4` The Plaque: starts in the "Caboodle"; teams.  
   -- `5` The Cummerbund: starts in the "Bullpen Ceiling" chest; free for all (use `teams.enabled: false`).  
   -- `6` Scully's medical bracelet: worn by "Scully", who doesn't move (put him in the supply closet with `startLocation`); kill him to get it. Teams of 2. Played on May 5th: set `gameStart`/`gameEnd` and `realTimeCycle.sunrise`/`sunset` accordingly.  
-  -- `7` The Infinite Gobbler and 3 gems: the Gobbler is hidden in a random chest; "Bill" (glowing) carries the 3 gems and drops them when killed. Click a gem onto the Gobbler in an inventory to insert it. You only win with all 3 gems in the Gobbler. Teams of 2; turn on `handcuffs`.
+  -- `7` The Infinite Gobbler and 3 gems: the Gobbler is hidden in a random chest; "Bill" (glowing) carries the 3 gems and drops them when killed. Click a gem onto the Gobbler in an inventory to insert it. You only win with all 3 gems in the Gobbler. Teams of 2; turn on `handcuffs`.  
+  -- `8` The Medal of Valor in the Golden Vessel: the vessel is sent to a secret "Tube Exit" chest. Until someone finds it, Terry gives a new, more precise hint every hour from `gameStart` and `/location` shows those hints. Right-click the vessel to open it; only an opened vessel (the Medal) wins. Teams of 2; the winners are the Grand Champions.
 - `startLocation`  
-  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5) or the entity holding it spawns (seasons 2, 6; in season 7 this is Bill with the gems, the Gobbler is always random). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
+  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5, 8) or the entity holding it spawns (seasons 2, 6; in season 7 this is Bill with the gems, the Gobbler is always random). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
   -- `enabled`  
   *Default `false`*  
   Whether the first spawn uses the location below.  

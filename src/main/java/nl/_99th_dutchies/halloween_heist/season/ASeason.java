@@ -227,9 +227,11 @@ public abstract class ASeason {
     }
 
     public boolean isHeistObject(ItemStack itemStack) {
-        if (!itemStack.getType().equals(this.getHeistObjectMaterial())) {
-            return false;
-        }
+        return itemStack.getType().equals(this.getHeistObjectMaterial()) && this.hasHeistTag(itemStack);
+    }
+
+    /** Whether the item carries the isHeistObject tag, whatever its material. */
+    protected boolean hasHeistTag(ItemStack itemStack) {
         if (itemStack.getItemMeta() == null) {
             return false;
         }
