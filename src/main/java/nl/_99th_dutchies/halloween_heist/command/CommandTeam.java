@@ -105,8 +105,13 @@ public class CommandTeam extends ACommand {
             return false;
         }
 
-        this.plugin.teamManager.addPlayerToTeam(player, team);
-        sender.sendMessage(ChatColor.GREEN + "Added player " + playerName + " to " + teamName);
+        if (!team.hasPlayer(player)) {
+            sender.sendMessage(ChatColor.RED + "Player " + playerName + " is not in " + teamName);
+            return false;
+        }
+
+        this.plugin.teamManager.removePlayerFromTeam(player, team);
+        sender.sendMessage(ChatColor.GREEN + "Removed player " + playerName + " from " + teamName);
         return true;
     }
 }
