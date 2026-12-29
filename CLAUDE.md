@@ -8,8 +8,8 @@ Spigot plugin (Minecraft **1.16.5**, `api-version: 1.16`) for a Brooklyn Nine-Ni
 
 ## Commands
 
-- Build: `./gradlew build` → jar in `build/libs/` (Gradle 7.1 wrapper)
-- Tests: JUnit 5 is configured (`./gradlew test`), but there is no `src/test` yet.
+- Build: `./gradlew build` → jar in `build/libs/` (Gradle 7.1 wrapper; `gradlew` isn't executable in git, so use `sh ./gradlew` if needed)
+- Tests: `./gradlew test` (JUnit 5, `src/test/java`). Single test: `./gradlew test --tests '*TimeHelperTest'`. Tests only cover pure logic; spigot-api is on the test classpath, but there's no server mock.
 - No local server setup in the repo; test by dropping the jar into a Spigot 1.16.5 server's `plugins/`.
 
 ## Releasing
@@ -25,10 +25,10 @@ Version lives in **two places** and must be bumped together: `build.gradle` (`ve
 - **Commands** (`command/`): extend `ACommand` (holds the plugin ref); register in `plugin.yml` **and** in `onEnable()`.
 - **Time**: all game timing uses real-world time in the configured `timezone` (`getLocalNow()`, `getGameStart()`, `getGameEnd()`).
 - **Scoreboard**: `de.beproud.scoreboard` is a vendored third-party sidebar library; plugin-specific content is in `scoreboard/`.
-- **Teams**: `TeamManager` loads from `teams.yml`, only when `teams.enabled` is true; teams are created via console `/team`.
+- **Teams**: `TeamManager` loads from `teams.yml`, only when `teams.enabled` is true; teams are managed via console `/team`. Members are stored by UUID (offline members are kept); `Team.getPlayers()` returns only online players.
 
 ## Gotchas
 
 - Config key is `allowEnderchest` (README says `allowEnderChest`).
-- `ASeason.generateLocation()` reads `worldBorder.shrinking`, which is not in the default `config.yml`.
+- Heist Object holder is stored as a UUID (`HeistObjectLocation.getLastPlayer()` / `getLastPlayerOffline()`), never as a `Player` reference, so it survives restarts.
 - Debug output uses `System.out.println` throughout; follow existing style unless refactoring logging.
