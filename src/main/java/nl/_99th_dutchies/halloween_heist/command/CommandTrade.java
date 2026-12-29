@@ -18,6 +18,9 @@ public class CommandTrade extends ACommand {
             new ItemTrade("magmacream", Material.TURTLE_EGG, 5, Material.MAGMA_CREAM, 1)
     };
 
+    // An inventory can't hold more source items than this anyway; keeps amount * cost from overflowing
+    static final int MAX_AMOUNT = 64 * 41;
+
     public CommandTrade(HalloweenHeistPlugin plugin) {
         super(plugin);
     }
@@ -56,11 +59,11 @@ public class CommandTrade extends ACommand {
         Player p = (Player) sender;
 
         int available = 0;
-        int amount = 1;
-
-        try {
-            amount = Integer.parseInt(args[1]);
-        } catch(Exception ignored) {}
+        int amount = CommandTrade.parseAmount(args[1]);
+        if (amount < 1) {
+            sender.sendMessage(ChatColor.RED + "Invalid amount for /trade. Use a number between 1 and " + MAX_AMOUNT + ".");
+            return true;
+        }
 
         for (ItemStack invItemStack : p.getInventory()) {
             if (invItemStack != null && invItemStack.isSimilar(new ItemStack(itemTrade.getSourceMaterial(), 1))) {
@@ -90,6 +93,16 @@ public class CommandTrade extends ACommand {
         }
 
         return true;
+    }
+
+    /** Parses a trade amount; returns -1 when it isn't a number between 1 and MAX_AMOUNT. */
+    static int parseAmount(String input) {
+        try {
+            int amount = Integer.parseInt(input);
+            return amount >= 1 && amount <= MAX_AMOUNT ? amount : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     private static ItemTrade getConfig(String name) {
