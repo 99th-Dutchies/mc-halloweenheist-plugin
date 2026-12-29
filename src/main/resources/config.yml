@@ -10,6 +10,11 @@ realTimeCycle:
   sunset: 17:07
 allowEnderchest: false
 season: 1
+startLocation:
+  enabled: false
+  x: 0
+  y: 80
+  z: 0
 kit:
   enabled: true
   cooldown: 300

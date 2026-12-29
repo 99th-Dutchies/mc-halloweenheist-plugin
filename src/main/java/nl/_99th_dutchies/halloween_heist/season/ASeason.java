@@ -15,6 +15,7 @@ import org.bukkit.persistence.PersistentDataType;
 import java.text.MessageFormat;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Supplier;
 
 public abstract class ASeason {
     protected final HalloweenHeistPlugin plugin;
@@ -136,15 +137,20 @@ public abstract class ASeason {
         this.heistObjectSpawned(dropChest.getBlockInventory().getHolder(), location);
     }
 
-    /** The configured startLocation on first spawn, otherwise a random location. */
+    /** The configured startLocation on first spawn (when enabled), otherwise a random location. */
     protected Location getStartLocation(boolean isRespawn) {
-        if (!isRespawn && this.plugin.config.isSet("startLocation.x")) {
+        return this.getStartLocation(isRespawn, this::generateLocation);
+    }
+
+    /** The configured startLocation on first spawn (when enabled), otherwise the fallback. */
+    protected Location getStartLocation(boolean isRespawn, Supplier<Location> fallback) {
+        if (!isRespawn && this.plugin.config.getBoolean("startLocation.enabled")) {
             return new Location(this.plugin.mainWorld,
                     this.plugin.config.getInt("startLocation.x"),
                     this.plugin.config.getInt("startLocation.y"),
                     this.plugin.config.getInt("startLocation.z"));
         }
-        return this.generateLocation();
+        return fallback.get();
     }
 
     protected Location generateLocation() {

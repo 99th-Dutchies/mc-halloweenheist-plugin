@@ -29,7 +29,7 @@ public class Season1 extends ASeason {
     @Override
     public void spawnHeistObject(boolean isRespawn) {
         this.spawnInContainer(
-                this.generateLocation(),
+                this.getStartLocation(isRespawn),
                 null,
                 this.createHeistItem(this.getHeistObjectMaterial(), this.getHeistObjectName()));
     }

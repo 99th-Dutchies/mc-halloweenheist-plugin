@@ -36,11 +36,9 @@ public class Season3 extends ASeason {
 
     @Override
     public void spawnHeistObject(boolean isRespawn) {
-        Location dropLocation = this.generateLocation();
-
-        if (!isRespawn) {
-            dropLocation = new Location(this.plugin.mainWorld, -15, 77, 0);
-        }
+        Location dropLocation = isRespawn
+                ? this.generateLocation()
+                : this.getStartLocation(false, () -> new Location(this.plugin.mainWorld, -15, 77, 0));
 
         ItemStack itemStack = this.createHeistItem(this.getHeistObjectMaterial(), this.getHeistObjectName());
         ItemMeta itemMeta = itemStack.getItemMeta();

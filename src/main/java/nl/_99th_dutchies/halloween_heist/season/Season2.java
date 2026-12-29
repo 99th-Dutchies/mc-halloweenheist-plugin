@@ -32,7 +32,7 @@ public class Season2 extends ASeason {
 
     @Override
     public void spawnHeistObject(boolean isRespawn) {
-        Location dropLocation = this.generateLocation(false, true);
+        Location dropLocation = this.getStartLocation(isRespawn, () -> this.generateLocation(false, true));
 
         // Generate entity
         Pillager entity = (Pillager) this.plugin.mainWorld.spawnEntity(dropLocation, this.getHeistObjectSpawnentity());

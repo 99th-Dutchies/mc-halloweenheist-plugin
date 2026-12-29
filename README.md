@@ -62,6 +62,17 @@ Once you have your server properly installed, download the latest version of the
   -- `2` Captain Holt's watch: held by "Captain Holt" somewhere in the world.  
   -- `3` The Crown: starts in "The Briefcase"; teams.  
   -- `4` The Plaque: starts in the "Caboodle"; teams.
+- `startLocation`  
+  Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4) or the entity holding it spawns (season 2). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
+  -- `enabled`  
+  *Default `false`*  
+  Whether the first spawn uses the location below.  
+  -- `x`  
+  *Default `0`*  
+  -- `y`  
+  *Default `80`*  
+  -- `z`  
+  *Default `0`*
 - `kit`  
   The `/kit` command gives a basis kit to start with. Can be used once every player's lifetime, with a configurable cooldown.  
   -- `enabled`  
