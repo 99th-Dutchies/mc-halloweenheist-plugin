@@ -15,6 +15,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.text.MessageFormat;
+import java.util.List;
 import java.util.UUID;
 
 public class Season3 extends ASeason {
@@ -94,18 +95,16 @@ public class Season3 extends ASeason {
             return;
         }
 
-        int count = 0;
+        List<String> names = winningTeam.getMemberNames();
         StringBuilder winners = new StringBuilder();
-        for (Player player : winningTeam.getPlayers()) {
-            if (count == 0) {
-                winners.append(player.getDisplayName());
-            } else if (count == winningTeam.getPlayers().size() - 1) {
-                winners.append(" and ").append(player.getDisplayName());
+        for (int i = 0; i < names.size(); i++) {
+            if (i == 0) {
+                winners.append(names.get(i));
+            } else if (i == names.size() - 1) {
+                winners.append(" and ").append(names.get(i));
             } else {
-                winners.append(", ").append(player.getDisplayName());
+                winners.append(", ").append(names.get(i));
             }
-
-            count++;
         }
 
         for(Player p : this.plugin.getServer().getOnlinePlayers()) {

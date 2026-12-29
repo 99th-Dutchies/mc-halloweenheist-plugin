@@ -38,14 +38,10 @@ public class CommandUnsurrender extends ACommand {
 
         team.playerSurrendered(p, false);
 
-        int playersSurrendered = 0;
         for(Player player : team.getPlayers()){
-            if(team.playerHasSurrendered(player)){
-                playersSurrendered++;
-            }
             player.sendMessage("Your team-member " + p.getName() + " has regained faith");
         }
-        sender.sendMessage(playersSurrendered + "/" + team.getPlayers().size() + " team-members have surrendered");
+        sender.sendMessage(team.surrenderedCount() + "/" + team.size() + " team-members have surrendered");
 
         return true;
     }
