@@ -23,6 +23,8 @@ Version lives in **two places** and must be bumped together: `build.gradle` (`ve
 - **Heist Object identity**: an item is the Heist Object only if its material matches the season and its PersistentDataContainer has `isHeistObject = 1` (`ASeason.isHeistObject`). Always use that check, never material alone.
 - **Tracking & persistence**: `HeistObjectTrackingListener` follows the object across pickups/drops/inventory moves and updates `HeistObjectLocation` (container type = `HeistObjectContainer`: `PLAYER`, `STORAGE_BLOCK`, `STORAGE_ENTITY`, `DROPPED`). Every update is written immediately to `heistState.yml` via `HeistState.set()` so state survives restarts. `HeistObjectSavingListener` keeps the object from being destroyed/lost (respawning it if needed).
 - **Season hooks** (`ASeason`): `createHeistItem`, `spawnInContainer`, `getStartLocation` (optional `startLocation` in config), `sendTeamWinnerMessage`/`getWinnerTitle`, and `isProtectedItem` (items guarded by `HeistObjectSavingListener`; defaults to the Heist Object). A season that implements `Listener` is registered automatically.
+- **Winner**: `WinnerAnnouncer` asks `season.determineWinner(lastHolder)` (Season 7 requires all gems; null = no winner).
+- **Handcuffs**: `util/HandcuffManager` (generic, config `handcuffs.*`) pulls partners in 2-player teams back together.
 - **Commands** (`command/`): extend `ACommand` (holds the plugin ref); register in `plugin.yml` **and** in `onEnable()`.
 - **Time**: all game timing uses real-world time in the configured `timezone` (`getLocalNow()`, `getGameStart()`, `getGameEnd()`).
 - **Scoreboard**: `de.beproud.scoreboard` is a vendored third-party sidebar library; plugin-specific content is in `scoreboard/`.

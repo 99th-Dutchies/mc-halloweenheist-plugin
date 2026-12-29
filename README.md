@@ -64,7 +64,7 @@ Once you have your server properly installed, download the latest version of the
   -- `4` The Plaque: starts in the "Caboodle"; teams.  
   -- `5` The Cummerbund: starts in the "Bullpen Ceiling" chest; free for all (use `teams.enabled: false`).  
   -- `6` Scully's medical bracelet: worn by "Scully", who doesn't move (put him in the supply closet with `startLocation`); kill him to get it. Teams of 2. Played on May 5th: set `gameStart`/`gameEnd` and `realTimeCycle.sunrise`/`sunset` accordingly.  
-  -- `7` The Infinite Gobbler and 3 gems: the Gobbler is hidden in a random chest; "Bill" (glowing) carries the 3 gems and drops them when killed. Click a gem onto the Gobbler in an inventory to insert it. You only win with all 3 gems in the Gobbler. Teams.
+  -- `7` The Infinite Gobbler and 3 gems: the Gobbler is hidden in a random chest; "Bill" (glowing) carries the 3 gems and drops them when killed. Click a gem onto the Gobbler in an inventory to insert it. You only win with all 3 gems in the Gobbler. Teams of 2; turn on `handcuffs`.
 - `startLocation`  
   Location of the first spawn of the Heist Object: where the chest is placed (seasons 1, 3, 4, 5) or the entity holding it spawns (seasons 2, 6; in season 7 this is Bill with the gems, the Gobbler is always random). When disabled, seasons 3 and 4 use their own fixed location and the others a random one. Respawns are always random.  
   -- `enabled`  
@@ -91,6 +91,14 @@ Once you have your server properly installed, download the latest version of the
   -- `enabled`  
   *Default `false`*  
   Whether teams are enabled. Note that teams need to be configured before having effect. 
+- `handcuffs`  
+  Handcuffs team partners to each other (as in season 7). Only works with teams enabled, for teams of exactly 2 players who are both online.  
+  -- `enabled`  
+  *Default `false`*  
+  Whether partners are handcuffed.  
+  -- `maxDistance`  
+  *Default `5`*  
+  How far apart (in blocks, horizontally) partners can be before they are pulled back towards each other.
 
 ## Development
 Want to contribute? Great!

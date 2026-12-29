@@ -21,3 +21,6 @@ kit:
 antiGriefing: 20
 teams:
   enabled: false
+handcuffs:
+  enabled: false
+  maxDistance: 5

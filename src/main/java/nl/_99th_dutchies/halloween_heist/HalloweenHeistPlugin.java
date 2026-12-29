@@ -226,6 +226,10 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
 
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new WinnerAnnouncer(this), 0L, 20L);
 
+        if(config.getBoolean("handcuffs.enabled")) {
+            new HandcuffManager(this).start();
+        }
+
         if(config.getBoolean("realTimeCycle.active")) {
             Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new RealTimeCycle(this), 0, 20L);
         }
