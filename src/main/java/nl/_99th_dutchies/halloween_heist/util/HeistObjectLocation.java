@@ -102,6 +102,9 @@ public class HeistObjectLocation {
     }
 
     public void updateInventoryHolder(InventoryHolder i) {
+        if(i == null) {
+            return;
+        }
         if(i instanceof Entity) {
             this.updateStorageEntity((Entity) i);
         } else if (i instanceof BlockInventoryHolder) {

@@ -93,7 +93,7 @@ public class HeistObjectTrackingListener implements Listener {
 
     @EventHandler
     public void onInventoryClose(InventoryCloseEvent event) {
-        if(!event.getInventory().getHolder().equals(event.getPlayer())) {
+        if(!event.getPlayer().equals(event.getInventory().getHolder())) {
             for(ItemStack invItemStack : event.getInventory()) {
                 if(invItemStack != null && this.plugin.season.isHeistObject(invItemStack)) {
                     if(event.getInventory().getType().equals(InventoryType.PLAYER)) {
