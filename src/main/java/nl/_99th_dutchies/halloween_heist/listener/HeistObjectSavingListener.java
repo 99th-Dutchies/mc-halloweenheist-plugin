@@ -38,7 +38,7 @@ public class HeistObjectSavingListener implements Listener {
         if(!this.plugin.config.getBoolean("allowEnderchest") && event.getBlockPlaced().getType() == Material.ENDER_CHEST) {
             event.getBlockPlaced().getLocation().getBlock().setType(Material.CHEST);
         }
-        if(this.plugin.season.isHeistObject(event.getItemInHand())){
+        if(this.plugin.season.isProtectedItem(event.getItemInHand())){
             event.setCancelled(true);
         }
     }
@@ -46,7 +46,7 @@ public class HeistObjectSavingListener implements Listener {
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {
         if(event.getEntity().getType().equals(EntityType.DROPPED_ITEM) &&
-                this.plugin.season.isHeistObject(((Item)event.getEntity()).getItemStack())) {
+                this.plugin.season.isProtectedItem(((Item)event.getEntity()).getItemStack())) {
             event.setCancelled(true);
             System.out.println("Prevented EntityDamage to HeistObject");
         }
@@ -55,7 +55,7 @@ public class HeistObjectSavingListener implements Listener {
     @EventHandler
     public void onEntityCombust(EntityCombustEvent event) {
         if(event.getEntity().getType().equals(EntityType.DROPPED_ITEM) &&
-                this.plugin.season.isHeistObject(((Item)event.getEntity()).getItemStack())) {
+                this.plugin.season.isProtectedItem(((Item)event.getEntity()).getItemStack())) {
             event.setCancelled(true);
             System.out.println("Prevented EntityCombust to HeistObject");
         }
@@ -64,7 +64,7 @@ public class HeistObjectSavingListener implements Listener {
     @EventHandler
     public void onItemDespawn(ItemDespawnEvent event){
         if(event.getEntity().getType().equals(EntityType.DROPPED_ITEM) &&
-                this.plugin.season.isHeistObject(event.getEntity().getItemStack())) {
+                this.plugin.season.isProtectedItem(event.getEntity().getItemStack())) {
             event.setCancelled(true);
             System.out.println("Prevented ItemDespawn to HeistObject");
         }
@@ -72,7 +72,7 @@ public class HeistObjectSavingListener implements Listener {
 
     @EventHandler
     public void onEntityPickupItem(EntityPickupItemEvent event) {
-        if (this.plugin.season.isHeistObject(event.getItem().getItemStack()) &&
+        if (this.plugin.season.isProtectedItem(event.getItem().getItemStack()) &&
                 !event.getEntityType().equals(EntityType.PLAYER)) {
             event.setCancelled(true);
             System.out.println("Prevented EntityPickup to HeistObject by a " + event.getEntityType().name());
@@ -81,7 +81,7 @@ public class HeistObjectSavingListener implements Listener {
 
     @EventHandler
     public void onPlayerItemDamage(PlayerItemDamageEvent event) {
-        if (this.plugin.season.isHeistObject(event.getItem())) {
+        if (this.plugin.season.isProtectedItem(event.getItem())) {
             event.setCancelled(true);
             System.out.println("Prevented PlayerItemDamage to HeistObject by " + event.getPlayer().getDisplayName());
         }
@@ -90,32 +90,32 @@ public class HeistObjectSavingListener implements Listener {
     private void doDropHeistObject(Player p) {
         PlayerInventory pi = p.getInventory();
 
-        if (this.plugin.season.isHeistObject(pi.getItemInMainHand())) {
+        if (this.plugin.season.isProtectedItem(pi.getItemInMainHand())) {
             p.dropItem(false);
         }
-        if (this.plugin.season.isHeistObject(pi.getItemInOffHand())) {
+        if (this.plugin.season.isProtectedItem(pi.getItemInOffHand())) {
             p.getWorld().dropItem(p.getLocation(), pi.getItemInOffHand());
             pi.setItemInOffHand(null);
         }
-        if (pi.getHelmet() != null && this.plugin.season.isHeistObject(pi.getHelmet())) {
+        if (pi.getHelmet() != null && this.plugin.season.isProtectedItem(pi.getHelmet())) {
             p.getWorld().dropItem(p.getLocation(), pi.getHelmet());
             pi.setHelmet(null);
         }
-        if (pi.getChestplate() != null && this.plugin.season.isHeistObject(pi.getChestplate())) {
+        if (pi.getChestplate() != null && this.plugin.season.isProtectedItem(pi.getChestplate())) {
             p.getWorld().dropItem(p.getLocation(), pi.getChestplate());
             pi.setChestplate(null);
         }
-        if (pi.getLeggings() != null && this.plugin.season.isHeistObject(pi.getLeggings())) {
+        if (pi.getLeggings() != null && this.plugin.season.isProtectedItem(pi.getLeggings())) {
             p.getWorld().dropItem(p.getLocation(), pi.getLeggings());
             pi.setLeggings(null);
         }
-        if (pi.getBoots() != null && this.plugin.season.isHeistObject(pi.getBoots())) {
+        if (pi.getBoots() != null && this.plugin.season.isProtectedItem(pi.getBoots())) {
             p.getWorld().dropItem(p.getLocation(), pi.getBoots());
             pi.setBoots(null);
         }
         for(int i = 0; i < 36; i++) {
             ItemStack piItem = pi.getItem(i);
-            if(piItem != null && this.plugin.season.isHeistObject(piItem)) {
+            if(piItem != null && this.plugin.season.isProtectedItem(piItem)) {
                 p.getWorld().dropItem(p.getLocation(), piItem);
                 pi.remove(piItem);
             }

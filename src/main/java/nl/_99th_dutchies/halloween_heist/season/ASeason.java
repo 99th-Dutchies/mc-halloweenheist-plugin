@@ -2,14 +2,18 @@ package nl._99th_dutchies.halloween_heist.season;
 
 import nl._99th_dutchies.halloween_heist.HalloweenHeistPlugin;
 import org.bukkit.*;
+import nl._99th_dutchies.halloween_heist.team.Team;
 import org.bukkit.block.Block;
+import org.bukkit.block.Chest;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.text.MessageFormat;
+import java.util.List;
 import java.util.Random;
 
 public abstract class ASeason {
@@ -32,11 +36,21 @@ public abstract class ASeason {
 
     public abstract void spawnHeistObject(boolean isRespawn);
 
+    /** Title shown to everyone when the winner is announced. */
+    protected String getWinnerTitle() {
+        return MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD);
+    }
+
     public void sendWinnerMessage(OfflinePlayer winner) {
+        this.sendPlayerWinnerMessage(winner);
+    }
+
+    /** Announces a single winner, or "no winner" when null. */
+    protected final void sendPlayerWinnerMessage(OfflinePlayer winner) {
         if(winner == null) {
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.sendTitle(
-                        MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD),
+                        this.getWinnerTitle(),
                         MessageFormat.format("{0}Technically, there was no winner.", ChatColor.GRAY),
                         10,
                         100,
@@ -49,7 +63,7 @@ public abstract class ASeason {
             String winnerName = onlineWinner != null ? onlineWinner.getDisplayName() : winner.getName();
             for(Player p : this.plugin.getServer().getOnlinePlayers()) {
                 p.sendTitle(
-                        MessageFormat.format("{0}Happy Halloween!", ChatColor.GOLD),
+                        this.getWinnerTitle(),
                         MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName),
                         10,
                         100,
@@ -59,6 +73,78 @@ public abstract class ASeason {
             Bukkit.broadcastMessage(MessageFormat.format("{0}{1}ATTENTION, EVERYONE!", ChatColor.BLUE, ChatColor.BOLD));
             Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} is an amazing player / genius.", ChatColor.BLUE, ChatColor.BOLD, winnerName));
         }
+    }
+
+    /** Announces the winner's whole team, or falls back to the single-player message. */
+    protected void sendTeamWinnerMessage(OfflinePlayer winner) {
+        Team winningTeam = winner != null ? this.plugin.teamManager.getTeamForPlayer(winner) : null;
+
+        if (winningTeam == null) {
+            this.sendPlayerWinnerMessage(winner);
+            return;
+        }
+
+        List<String> names = winningTeam.getMemberNames();
+        StringBuilder winners = new StringBuilder();
+        for (int i = 0; i < names.size(); i++) {
+            if (i == 0) {
+                winners.append(names.get(i));
+            } else if (i == names.size() - 1) {
+                winners.append(" and ").append(names.get(i));
+            } else {
+                winners.append(", ").append(names.get(i));
+            }
+        }
+
+        for(Player p : this.plugin.getServer().getOnlinePlayers()) {
+            p.sendTitle(
+                    this.getWinnerTitle(),
+                    MessageFormat.format("{0}{1}{2} are amazing players / geniuses.", ChatColor.BLUE, ChatColor.BOLD, winners.toString()),
+                    10,
+                    100,
+                    20);
+        }
+
+        Bukkit.broadcastMessage(MessageFormat.format("{0}{1}ATTENTION, EVERYONE!", ChatColor.BLUE, ChatColor.BOLD));
+        Bukkit.broadcastMessage(MessageFormat.format("{0}{1}{2} are amazing players / geniuses.", ChatColor.BLUE, ChatColor.BOLD, winners.toString()));
+    }
+
+    /** Creates the Heist Object item: tagged as Heist Object and named. */
+    protected ItemStack createHeistItem(Material material, String name) {
+        ItemStack itemStack = new ItemStack(material, 1);
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        itemMeta.getPersistentDataContainer().set(
+                new NamespacedKey(plugin, "isHeistObject"),
+                PersistentDataType.INTEGER,
+                1
+        );
+        itemMeta.setDisplayName(name);
+        itemStack.setItemMeta(itemMeta);
+        return itemStack;
+    }
+
+    /** Places the spawn container at the location, puts the item in its centre slot and registers it. */
+    protected void spawnInContainer(Location location, String customName, ItemStack itemStack) {
+        Block dropBlock = location.getBlock();
+        dropBlock.setType(this.getHeistObjectSpawncontainer());
+        Chest dropChest = (Chest) dropBlock.getState();
+        if (customName != null) {
+            dropChest.setCustomName(customName);
+        }
+        dropChest.getBlockInventory().setItem(13, itemStack);
+
+        this.heistObjectSpawned(dropChest.getBlockInventory().getHolder(), location);
+    }
+
+    /** The configured startLocation on first spawn, otherwise a random location. */
+    protected Location getStartLocation(boolean isRespawn) {
+        if (!isRespawn && this.plugin.config.isSet("startLocation.x")) {
+            return new Location(this.plugin.mainWorld,
+                    this.plugin.config.getInt("startLocation.x"),
+                    this.plugin.config.getInt("startLocation.y"),
+                    this.plugin.config.getInt("startLocation.z"));
+        }
+        return this.generateLocation();
     }
 
     protected Location generateLocation() {
@@ -108,6 +194,11 @@ public abstract class ASeason {
 
         this.plugin.heistState.set("itemLoaded", true);
         System.out.println("Dropped " + this.getHeistObjectName() + " at [" + l.getX() + "," + l.getY() + "," + l.getZ() + "]");
+    }
+
+    /** Items the plugin protects (no despawn, damage, placing; dropped on quit). Defaults to the Heist Object. */
+    public boolean isProtectedItem(ItemStack itemStack) {
+        return this.isHeistObject(itemStack);
     }
 
     public boolean isHeistObject(ItemStack itemStack) {

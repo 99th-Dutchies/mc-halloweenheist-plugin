@@ -61,6 +61,9 @@ public class HalloweenHeistPlugin extends JavaPlugin implements Listener {
         Bukkit.getPluginManager().registerEvents(new HeistObjectTrackingListener(this), this);
         Bukkit.getPluginManager().registerEvents(new HeistObjectSavingListener(this), this);
         Bukkit.getPluginManager().registerEvents(new AntiGriefingListener(this), this);
+        if(this.season instanceof Listener) {
+            Bukkit.getPluginManager().registerEvents((Listener) this.season, this);
+        }
 
         // Init recipes
         this.removeRecipe(this.season.getHeistObjectMaterial());

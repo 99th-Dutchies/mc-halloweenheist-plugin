@@ -1,13 +1,8 @@
 package nl._99th_dutchies.halloween_heist.season;
 
 import nl._99th_dutchies.halloween_heist.HalloweenHeistPlugin;
-import org.bukkit.*;
-import org.bukkit.block.Block;
-import org.bukkit.block.Chest;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
 
 import java.text.MessageFormat;
 
@@ -33,29 +28,9 @@ public class Season1 extends ASeason {
 
     @Override
     public void spawnHeistObject(boolean isRespawn) {
-        Location dropLocation = this.generateLocation();
-
-        // Generate container
-        Block dropBlock = dropLocation.getBlock();
-        dropBlock.setType(this.getHeistObjectSpawncontainer());
-        Chest dropChest = (Chest)dropBlock.getState();
-        Inventory dropChestInventory = dropChest.getBlockInventory();
-
-        // Generate item stack
-        ItemStack dropItemStack = new ItemStack(this.getHeistObjectMaterial(), 1);
-        ItemMeta dropItemMeta = dropItemStack.getItemMeta();
-        dropItemMeta.getPersistentDataContainer().set(
-                new NamespacedKey(plugin, "isHeistObject"),
-                PersistentDataType.INTEGER,
-                1
-        );
-        dropItemMeta.setDisplayName(this.getHeistObjectName());
-        dropItemStack.setItemMeta(dropItemMeta);
-
-        // Place item stack in container
-        dropChestInventory.setItem(13, dropItemStack);
-
-        // Update heistState
-        this.heistObjectSpawned(dropChest.getBlockInventory().getHolder(), dropLocation);
+        this.spawnInContainer(
+                this.generateLocation(),
+                null,
+                this.createHeistItem(this.getHeistObjectMaterial(), this.getHeistObjectName()));
     }
 }
