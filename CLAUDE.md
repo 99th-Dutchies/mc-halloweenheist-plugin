@@ -1,0 +1,34 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Spigot plugin (Minecraft **1.16.5**, `api-version: 1.16`) for a Brooklyn Nine-Nine "Halloween Heist" minigame: a Heist Object spawns in a chest somewhere in the world; whoever holds it at `gameEnd` (real-world time) wins. See README.md for gameplay and all config options.
+
+## Commands
+
+- Build: `./gradlew build` → jar in `build/libs/` (Gradle 7.1 wrapper)
+- Tests: JUnit 5 is configured (`./gradlew test`), but there is no `src/test` yet.
+- No local server setup in the repo; test by dropping the jar into a Spigot 1.16.5 server's `plugins/`.
+
+## Releasing
+
+Version lives in **two places** and must be bumped together: `build.gradle` (`version`) and `src/main/resources/plugin.yml` (`version`).
+
+## Architecture
+
+- **`HalloweenHeistPlugin`** is the hub: loads config, picks the season, creates managers, registers listeners/commands, and starts repeating scheduler tasks (scoreboard update every tick; highlight players in the last hour; world border shrink in the last 5 hours; `WinnerAnnouncer`; `RealTimeCycle`). It also handles team chat (`!` prefix) and friendly-fire cancellation. Other classes get state via public fields on the plugin (`config`, `heistState`, `heistObjectLocation`, `season`, `mainWorld`, `teamManager`).
+- **Seasons** (`season/`): `ASeason` subclasses (`Season1`–`Season4`) define the Heist Object (material, name, spawn container) and `spawnHeistObject()`. Selected via `season` in config in `HalloweenHeistPlugin.setSeason()`. Adding a season = new subclass + switch case + (optionally) a resource pack under `resource-packs/season-N/`.
+- **Heist Object identity**: an item is the Heist Object only if its material matches the season and its PersistentDataContainer has `isHeistObject = 1` (`ASeason.isHeistObject`). Always use that check, never material alone.
+- **Tracking & persistence**: `HeistObjectTrackingListener` follows the object across pickups/drops/inventory moves and updates `HeistObjectLocation` (container type = `HeistObjectContainer`: `PLAYER`, `STORAGE_BLOCK`, `STORAGE_ENTITY`, `DROPPED`). Every update is written immediately to `heistState.yml` via `HeistState.set()` so state survives restarts. `HeistObjectSavingListener` keeps the object from being destroyed/lost (respawning it if needed).
+- **Commands** (`command/`): extend `ACommand` (holds the plugin ref); register in `plugin.yml` **and** in `onEnable()`.
+- **Time**: all game timing uses real-world time in the configured `timezone` (`getLocalNow()`, `getGameStart()`, `getGameEnd()`).
+- **Scoreboard**: `de.beproud.scoreboard` is a vendored third-party sidebar library; plugin-specific content is in `scoreboard/`.
+- **Teams**: `TeamManager` loads from `teams.yml`, only when `teams.enabled` is true; teams are created via console `/team`.
+
+## Gotchas
+
+- Config key is `allowEnderchest` (README says `allowEnderChest`).
+- `ASeason.generateLocation()` reads `worldBorder.shrinking`, which is not in the default `config.yml`.
+- Debug output uses `System.out.println` throughout; follow existing style unless refactoring logging.
